@@ -324,7 +324,6 @@ const buildFullChatResponse = (content, model, finishReason, id) => ({
       finish_reason: finishReason || "stop",
     },
   ],
-  usage: { prompt_tokens: null, completion_tokens: null, total_tokens: null },
 });
 
 // ---------------------------------------------------------------------------
@@ -345,7 +344,6 @@ const buildFullCompletionResponse = (text, model, finishReason, id) => ({
   created: Math.floor(Date.now() / 1000),
   model,
   choices: [{ index: 0, text, finish_reason: finishReason || "stop" }],
-  usage: { prompt_tokens: null, completion_tokens: null, total_tokens: null },
 });
 
 /**
@@ -430,7 +428,6 @@ const buildFullChatResponseWithTools = (
       finish_reason: finishReason || (toolCalls ? "tool_calls" : "stop"),
     },
   ],
-  usage: { prompt_tokens: null, completion_tokens: null, total_tokens: null },
 });
 
 module.exports = {
