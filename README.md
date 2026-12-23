@@ -122,14 +122,32 @@ The proxy intelligently maps model names to Qoder CLI tiers using a multi-tier r
 
 Once deployed, copy your host URL (e.g. `http://localhost:3000/v1` or `https://my-proxy.com/v1`) into any app that takes OpenAI-style endpoints, and set the API Key to whatever you defined as `PROXY_API_KEY`.
 
-### Python (OpenAI SDK)
+### Python chatbot (OpenAI SDK)
+
+Install the OpenAI Python SDK and set `PROXY_API_KEY` to the key configured on
+the proxy (or any value if proxy authentication is disabled):
+
+```bash
+python -m pip install openai
+```
+
+Run the interactive example from the repository root:
+
+```bash
+python examples/python_chatbot.py
+```
+
+Set `QODER_PROXY_BASE_URL` if the proxy is not at `http://localhost:3000/v1`.
+The example keeps a conversation history and streams each answer.
+
+For a one-off request:
 
 ```python
 from openai import OpenAI
 
 client = OpenAI(
     base_url="http://localhost:3000/v1",
-    api_key="your-secret-custom-key" 
+    api_key="your-secret-custom-key",
 )
 
 stream = client.chat.completions.create(
@@ -230,7 +248,7 @@ Both streaming and non-streaming modes are fully supported!
 ## ⚠️ Limitations
 
 - **Embeddings**: Qoder does not support embeddings. Calling `/v1/embeddings` returns a `501 Not Implemented`.
-- **Token usage**: Token counting is not available—`usage` fields in responses return `null`.
+- **Token usage**: Token counting is not available, so non-streaming responses omit `usage`.
 - **Tool execution**: The proxy returns tool call requests in OpenAI format, but doesn't automatically execute them. Your application must handle tool execution and send results back (standard OpenAI tool calling flow).
 
 ### ❌ Known Limitation — Coding IDEs Not Yet Supported
